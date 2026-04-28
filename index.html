@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playhouse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+  <div class="bg-gradient-to-b from-blue-950 via-slate-950 to-slate-950 h-screen">
+    <header class="sticky top-0 z-50 border-b border-blue-900/70 backdrop-blur bg-blue-950/70">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-blue-500/30 border border-blue-400/40 flex items-center justify-center font-bold">G</span>
+          <div>
+            <p class="text-xs tracking-widest uppercase text-blue-300">Playhouse</p>
+            <p class="font-semibold">Gaming Store</p>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center gap-8 text-sm text-blue-100/90">
+          <a href="index.html" class="text-white transition">Home</a>
+          <a href="games.html" class="hover:text-white transition">Games</a>
+          <a href="esports.html" class="hover:text-white transition">Esports</a>
+          <a href="packages.html" class="hover:text-white transition">Packages</a>
+        </nav>
+        <button id="openOrderModalTop" type="button" class="px-4 py-2 rounded-lg bg-white text-blue-950 font-semibold hover:bg-blue-100 transition">Order Now</button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-10 md:py-14 h-[calc(100vh-73px)] flex items-center">
+      <section class="grid lg:grid-cols-12 gap-8 items-end w-full">
+        <div class="lg:col-span-4 space-y-5">
+          <p class="inline-flex text-xs uppercase tracking-[0.25em] text-blue-300 border border-blue-400/40 rounded-full px-3 py-1">Featured Games</p>
+          <h1 class="text-4xl md:text-5xl font-black leading-tight">Play the Biggest Titles This Season</h1>
+          <p class="text-blue-100/80 text-lg">A premium, UEFA-inspired gaming frontpage with top releases and instant package ordering.</p>
+          <div class="flex gap-3">
+            <button id="prevBtn" class="w-11 h-11 rounded-full border border-blue-300/40 hover:bg-blue-500/20 transition" aria-label="Previous slide">◀</button>
+            <button id="nextBtn" class="w-11 h-11 rounded-full border border-blue-300/40 hover:bg-blue-500/20 transition" aria-label="Next slide">▶</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="relative overflow-hidden rounded-3xl border border-blue-500/30 shadow-2xl shadow-blue-950/70">
+            <div id="carouselTrack" class="flex transition-transform duration-700 ease-out">
+              <article class="min-w-full relative h-[420px] md:h-[520px]">
+                <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=1600&q=80" alt="EA FC style football game" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                  <p class="text-xs tracking-[0.2em] uppercase text-blue-300 mb-2">01 / Elite Drop</p>
+                  <h2 class="text-3xl md:text-4xl font-black">EA FC Ultimate Edition</h2>
+                  <p class="text-blue-100/90 mt-2">Build your dream squad and dominate the pitch.</p>
+                </div>
+              </article>
+
+              <article class="min-w-full relative h-[420px] md:h-[520px]">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80" alt="Call of Duty style shooter game" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                  <p class="text-xs tracking-[0.2em] uppercase text-blue-300 mb-2">02 / Elite Drop</p>
+                  <h2 class="text-3xl md:text-4xl font-black">Modern Warfare Ops Pack</h2>
+                  <p class="text-blue-100/90 mt-2">Tactical action, ranked mode, and campaign bundles.</p>
+                </div>
+              </article>
+
+              <article class="min-w-full relative h-[420px] md:h-[520px]">
+                <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=1600&q=80" alt="GTA style open world game" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                  <p class="text-xs tracking-[0.2em] uppercase text-blue-300 mb-2">03 / Elite Drop</p>
+                  <h2 class="text-3xl md:text-4xl font-black">Open World Legends</h2>
+                  <p class="text-blue-100/90 mt-2">Story mode, city expansion, and premium content access.</p>
+                </div>
+              </article>
+            </div>
+
+            <div id="dots" class="absolute bottom-5 right-5 flex gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="orderModal" class="fixed inset-0 z-[60] hidden">
+    <div id="orderModalBackdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="w-full max-w-3xl rounded-2xl border border-blue-500/40 bg-slate-900 shadow-2xl shadow-blue-950/70">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-blue-900/70">
+          <h3 class="text-xl font-bold">Order Details</h3>
+          <button id="closeOrderModal" type="button" class="w-9 h-9 rounded-full border border-blue-700/70 hover:bg-blue-500/20 transition" aria-label="Close order modal">✕</button>
+        </div>
+        <form id="orderForm" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fullName" class="block text-sm text-blue-100/90 mb-2">Full Name</label>
+              <input id="fullName" name="fullName" required type="text" placeholder="John Doe" class="w-full h-11 rounded-lg bg-slate-950 border border-blue-800/70 px-3 outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label for="phone" class="block text-sm text-blue-100/90 mb-2">Phone Number</label>
+              <input id="phone" name="phone" required type="tel" placeholder="+2348012345678" class="w-full h-11 rounded-lg bg-slate-950 border border-blue-800/70 px-3 outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="platform" class="block text-sm text-blue-100/90 mb-2">Platform</label>
+              <select id="platform" name="platform" required class="w-full h-11 rounded-lg bg-slate-950 border border-blue-800/70 px-3 outline-none focus:ring-2 focus:ring-blue-400">
+                <option value="">Select platform</option>
+                <option value="PS5">PS5</option>
+                <option value="PS4">PS4</option>
+                <option value="Xbox">Xbox</option>
+                <option value="PC">PC</option>
+              </select>
+            </div>
+            <div>
+              <label for="packageType" class="block text-sm text-blue-100/90 mb-2">Package Type</label>
+              <select id="packageType" name="packageType" required class="w-full h-11 rounded-lg bg-slate-950 border border-blue-800/70 px-3 outline-none focus:ring-2 focus:ring-blue-400">
+                <option value="">Select package</option>
+                <option value="6 Games - 500 Cedis">6 Games - 500 Cedis</option>
+                <option value="8-10 Games - 1000 Cedis">8-10 Games - 1000 Cedis</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pickupDate" class="block text-sm text-blue-100/90 mb-2">Preferred Pickup Date</label>
+              <input id="pickupDate" name="pickupDate" required type="date" class="w-full h-11 rounded-lg bg-slate-950 border border-blue-800/70 px-3 outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label for="quantity" class="block text-sm text-blue-100/90 mb-2">Quantity</label>
+              <input id="quantity" name="quantity" required type="number" min="1" value="1" class="w-full h-11 rounded-lg bg-slate-950 border border-blue-800/70 px-3 outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+          </div>
+
+          <div>
+            <label for="notes" class="block text-sm text-blue-100/90 mb-2">Extra Details</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Preferred title, edition, account details, or special request" class="w-full rounded-lg bg-slate-950 border border-blue-800/70 px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <button type="submit" class="px-6 py-3 rounded-lg bg-blue-500 hover:bg-blue-400 text-white font-semibold transition">
+              Send to WhatsApp
+            </button>
+            <p id="formStatus" class="text-sm text-emerald-300 hidden">Opening WhatsApp with your order details...</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECEIVER_NUMBER = "233302524721";
+    const slides = Array.from(document.querySelectorAll("#carouselTrack > article"));
+    const track = document.getElementById("carouselTrack");
+    const dotsWrap = document.getElementById("dots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const openOrderModalTop = document.getElementById("openOrderModalTop");
+    const orderModal = document.getElementById("orderModal");
+    const orderModalBackdrop = document.getElementById("orderModalBackdrop");
+    const closeOrderModal = document.getElementById("closeOrderModal");
+    const orderForm = document.getElementById("orderForm");
+    const formStatus = document.getElementById("formStatus");
+    let currentIndex = 0;
+    let autoTimer;
+
+    function renderDots() {
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "w-2.5 h-2.5 rounded-full transition " + (index === currentIndex ? "bg-white" : "bg-white/40");
+        dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+        dot.addEventListener("click", () => {
+          currentIndex = index;
+          updateCarousel();
+          resetAutoPlay();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      renderDots();
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(nextSlide, 4500);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+
+    updateCarousel();
+    resetAutoPlay();
+
+    function openModal() {
+      orderModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeModal() {
+      orderModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    openOrderModalTop.addEventListener("click", openModal);
+    closeOrderModal.addEventListener("click", closeModal);
+    orderModalBackdrop.addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !orderModal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(orderForm).entries());
+      let price = "Not selected";
+      if (data.packageType === "6 Games - 500 Cedis") {
+        price = "500 Cedis";
+      } else if (data.packageType === "8-10 Games - 1000 Cedis") {
+        price = "1000 Cedis";
+      }
+
+      const message = [
+        "*New Playhouse Order*",
+        "",
+        `Full Name: ${data.fullName}`,
+        `Phone Number: ${data.phone}`,
+        `Platform: ${data.platform}`,
+        `Package Type: ${data.packageType}`,
+        `Package Price: ${price}`,
+        `Preferred Pickup Date: ${data.pickupDate}`,
+        `Quantity: ${data.quantity}`,
+        `Extra Details: ${data.notes || "None"}`
+      ].join("\n");
+
+      const whatsappUrl = `https://wa.me/${RECEIVER_NUMBER}?text=${encodeURIComponent(message)}`;
+      formStatus.classList.remove("hidden");
+      window.open(whatsappUrl, "_blank");
+      closeModal();
+    });
+  </script>
+</body>
+</html>
